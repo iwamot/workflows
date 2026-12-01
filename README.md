@@ -10,6 +10,7 @@ iwamot's shared reusable GitHub Actions workflows.
 | `compatibility-go.yml` | Run the caller's `compatibility.sh` across a matrix of Go versions. |
 | `compatibility-node.yml` | Run the caller's `compatibility.sh` across a matrix of Node.js versions. |
 | `compatibility-python.yml` | Run the caller's `compatibility.sh` across a matrix of Python versions. |
+| `compatibility-rust.yml` | Run the caller's `compatibility.sh` across a matrix of Rust versions. |
 | `dco.yml` | Enforce Developer Certificate of Origin (DCO) sign-off on pull requests. |
 | `dependabot-auto-merge.yml` | Enable auto-merge for non-major Dependabot PRs. |
 | `dependency-review.yml` | Run `actions/dependency-review-action` on pull requests. |
@@ -170,6 +171,42 @@ jobs:
     uses: iwamot/workflows/.github/workflows/compatibility-python.yml@<sha> # vX.X.X
     with:
       python-versions: '["3.11","3.12","3.13","3.14"]'
+```
+
+### `compatibility-rust.yml`
+
+Run a caller-provided `compatibility.sh` under each Rust version in the matrix. The caller's `mise.toml` must declare `rust` under `[tools]`; the matrix version is exported as `MISE_RUST_VERSION`, overriding that entry. The script defines what "compatibility" means; `mise` is preinstalled on the runner but no tools are installed, so the script must call `mise install` itself.
+
+`rust-versions` must list every minor from `rust-version` in `Cargo.toml` through the `rust` pin in `mise.toml`, and the workflow fails if it does not. The matrix is a second copy of a range the caller already declares, so raising either end without updating it would silently narrow or widen what is tested.
+
+A typical script runs the test suite on the version under test:
+
+```bash
+#!/bin/bash
+set -euo pipefail
+
+eval "$(mise activate bash)"
+mise install rust
+
+cargo test --locked
+```
+
+```yaml
+name: Compatibility
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compatibility:
+    uses: iwamot/workflows/.github/workflows/compatibility-rust.yml@<sha> # vX.X.X
+    with:
+      rust-versions: '["1.96","1.97"]'
 ```
 
 ### `dco.yml`
