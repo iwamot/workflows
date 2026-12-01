@@ -32,4 +32,4 @@ jobs:
         with:
           egress-policy: audit
 
-      - uses: iwamot/actions/mise-validate@0d914fa9784b202add6a0ddf9014413962731e99 # v2.17.0
+      - uses: iwamot/actions/mise-validate@bf746472fbbfd277778da3ee4efd38812efd7d60 # v2.19.0
