@@ -1,0 +1,117 @@
+name: Compatibility (Rust)
+
+on:
+  workflow_call:
+    inputs:
+      rust-versions:
+        description: 'JSON array of Rust versions to test against (e.g. ''["1.96","1.97"]''). Must list every minor from `rust-version` in `Cargo.toml` through the `rust` pin in `mise.toml`.'
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  matrix-check:
+    name: matrix-check
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          DECLARED: ${{ inputs.rust-versions }}
+        run: |
+          set -euo pipefail
+
+          floor=$(python3 -c "import re, tomllib; m = re.match(r'1\.[0-9]+', str(tomllib.load(open('Cargo.toml', 'rb')).get('package', {}).get('rust-version', ''))); print(m.group(0) if m else '')")
+          if [ -z "$floor" ]; then
+            echo "Cargo.toml must declare rust-version under [package]."
+            exit 1
+          fi
+
+          # The pin is either a version string or a table with a version key.
+          pin=$(python3 -c "import re, tomllib; t = tomllib.load(open('mise.toml', 'rb')).get('tools', {}).get('rust', ''); m = re.match(r'1\.[0-9]+', str(t.get('version', '') if isinstance(t, dict) else t)); print(m.group(0) if m else '')")
+          if [ -z "$pin" ]; then
+            echo "mise.toml must pin rust under [tools]."
+            exit 1
+          fi
+
+          expected=$(seq "${floor#1.}" "${pin#1.}" | sed 's/^/1./' | jq -Rsc 'split("\n")[:-1]')
+          actual=$(jq -c . <<<"$DECLARED")
+
+          if [ "$expected" != "$actual" ]; then
+            echo "rust-versions must list every minor from rust-version ($floor) through the mise pin ($pin)."
+            echo "  expected: $expected"
+            echo "  actual:   $actual"
+            exit 1
+          fi
+
+  per-rust:
+    name: per-rust
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        rust: ${{ fromJSON(inputs.rust-versions) }}
+    permissions:
+      contents: read
+    env:
+      MISE_RUST_VERSION: ${{ matrix.rust }}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get mise version from mise.toml
+        id: mise-version
+        # Assign first so a failure reading min_version fails the step instead
+        # of writing an empty version, which mise-action treats as "latest".
+        run: |
+          v=$(python3 -c "import tomllib; print(tomllib.load(open('mise.toml','rb'))['min_version'])")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: ${{ steps.mise-version.outputs.version }}
+          install: false
+      - run: bash compatibility.sh
+
+  compatibility-rust:
+    name: compatibility-rust
+    needs:
+      - matrix-check
+      - per-rust
+    if: ${{ always() }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 1
+    permissions: {}
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+
+      - env:
+          CHECK: ${{ needs.matrix-check.result }}
+          RESULT: ${{ needs.per-rust.result }}
+        run: '[ "$CHECK" = "success" ] && [ "$RESULT" = "success" ]'
