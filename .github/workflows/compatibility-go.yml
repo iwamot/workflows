@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 2
     permissions:
       contents: read
+    outputs:
+      skip: ${{ steps.changes.outputs.skip }}
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
@@ -34,6 +36,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The merge commit and its first parent, the tip of the base branch,
+          # so that the step below can tell what the pull request changes.
+          fetch-depth: 2
+      # A pull request that changes nothing but Renovate's config leaves every
+      # version below testing the same code against the same dependencies as
+      # the base branch, so the per-version jobs are skipped for it.
+      - id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          skip=false
+          if [ "$EVENT" = pull_request ] && [ "$(git diff --name-only HEAD^1 HEAD)" = .github/renovate.json ]; then
+            skip=true
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
       - env:
           DECLARED: ${{ inputs.go-versions }}
         run: |
@@ -63,6 +81,8 @@ jobs:
 
   per-go:
     name: per-go
+    needs: matrix-check
+    if: ${{ needs.matrix-check.outputs.skip != 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     strategy:
@@ -112,5 +132,6 @@ jobs:
 
       - env:
           CHECK: ${{ needs.matrix-check.result }}
+          SKIP: ${{ needs.matrix-check.outputs.skip }}
           RESULT: ${{ needs.per-go.result }}
-        run: '[ "$CHECK" = "success" ] && [ "$RESULT" = "success" ]'
+        run: '[ "$CHECK" = "success" ] && { [ "$RESULT" = "success" ] || { [ "$SKIP" = "true" ] && [ "$RESULT" = "skipped" ]; }; }'
