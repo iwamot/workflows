@@ -53,6 +53,8 @@ Run a caller-provided `compatibility.sh` under each Go version in the matrix. Th
 
 `go-versions` must list every minor from the `go` directive in `go.mod` through the `go` pin in `mise.toml`, and the workflow fails if it does not. The matrix is a second copy of a range the caller already declares, so raising either end without updating it would silently narrow or widen what is tested.
 
+A pull request that changes only `.github/renovate.json` skips the per-version jobs, and `compatibility-go` passes without them: the versions would test the same code against the same dependencies as the base branch.
+
 A typical script exercises the `go install` path in an isolated `GOBIN`:
 
 ```bash
@@ -92,6 +94,8 @@ jobs:
 Run a caller-provided `compatibility.sh` under each Node.js version in the matrix. The caller's `mise.toml` must declare `node` under `[tools]`; the matrix version is exported as `MISE_NODE_VERSION`, overriding that entry. The script defines what "compatibility" means; `mise` is preinstalled on the runner but no tools are installed, so the script must call `mise install` itself.
 
 `node-versions` must list every LTS major from the lower bound of `engines.node` in `package.json` through the `node` pin in `mise.toml`, and the workflow fails if it does not. Through Node.js 26 that is the even majors, since odd ones never reached LTS; from Node.js 27 every major becomes LTS, so every one is listed. The matrix is a second copy of a range the caller already declares, so raising either end without updating it would silently narrow or widen what is tested.
+
+A pull request that changes only `.github/renovate.json` skips the per-version jobs, and `compatibility-node` passes without them: the versions would test the same code against the same dependencies as the base branch.
 
 A typical script builds the package once and exercises the packed tarball in an isolated directory:
 
@@ -142,6 +146,8 @@ Use this canonical name when invoking `mise install <tool>` explicitly — a sho
 
 `python-versions` must list every minor from the lower bound of `requires-python` in `pyproject.toml` through the `python` pin in `mise.toml`, and the workflow fails if it does not. When the Python project lives in a subdirectory, pass its path in `pyproject` (for example, `app/pyproject.toml`); `mise.toml` and `compatibility.sh` stay at the repository root. The matrix is a second copy of a range the caller already declares, so raising either end without updating it would silently narrow or widen what is tested.
 
+A pull request that changes only `.github/renovate.json` skips the per-version jobs, and `compatibility-python` passes without them: the versions would test the same code against the same dependencies as the base branch.
+
 A typical script builds the wheel once and exercises it under the matrix Python in an isolated environment:
 
 ```bash
@@ -178,6 +184,8 @@ jobs:
 Run a caller-provided `compatibility.sh` under each Rust version in the matrix. The caller's `mise.toml` must declare `rust` under `[tools]`; the matrix version is exported as `MISE_RUST_VERSION`, overriding that entry. The script defines what "compatibility" means; `mise` is preinstalled on the runner but no tools are installed, so the script must call `mise install` itself.
 
 `rust-versions` must list every minor from `rust-version` in `Cargo.toml` through the `rust` pin in `mise.toml`, and the workflow fails if it does not. The matrix is a second copy of a range the caller already declares, so raising either end without updating it would silently narrow or widen what is tested.
+
+A pull request that changes only `.github/renovate.json` skips the per-version jobs, and `compatibility-rust` passes without them: the versions would test the same code against the same dependencies as the base branch.
 
 A typical script runs the test suite on the version under test:
 
