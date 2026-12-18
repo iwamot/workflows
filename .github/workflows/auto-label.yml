@@ -45,7 +45,7 @@ jobs:
           desired=""
 
           # Breaking-change marker ('!' before ':')
-          if echo "$TITLE" | grep -qE '^[a-zA-Z]+(\([^)]+\))?!:'; then
+          if grep -qE '^[a-zA-Z]+(\([^)]+\))?!:' <<<"$TITLE"; then
             desired="breaking"
           fi
 
@@ -76,7 +76,7 @@ jobs:
           managed="feature bugfix documentation maintenance article breaking"
 
           current=$(gh pr view "$PR" --repo "$REPO" --json labels --jq '.labels[].name')
-          has() { echo "$current" | grep -qxF "$1"; }
+          has() { grep -qxF "$1" <<<"$current"; }
 
           args=()
           for l in $desired; do
