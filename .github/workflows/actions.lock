@@ -38,13 +38,13 @@ workflows:
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-ghcr.yml':
         - 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550'
-        - 'iwamot/actions@bf746472fbbfd277778da3ee4efd38812efd7d60'
+        - 'iwamot/actions@5b26b6425022ae9b2383d641ea00474e3a235ddc'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-homebrew-tap.yml':
-        - 'iwamot/actions@bf746472fbbfd277778da3ee4efd38812efd7d60'
+        - 'iwamot/actions@5b26b6425022ae9b2383d641ea00474e3a235ddc'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-only.yml':
-        - 'iwamot/actions@bf746472fbbfd277778da3ee4efd38812efd7d60'
+        - 'iwamot/actions@5b26b6425022ae9b2383d641ea00474e3a235ddc'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/renovate.yml':
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
@@ -54,10 +54,10 @@ workflows:
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/validate-with-coverage.yml':
         - 'codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5'
-        - 'iwamot/actions@bf746472fbbfd277778da3ee4efd38812efd7d60'
+        - 'iwamot/actions@5b26b6425022ae9b2383d641ea00474e3a235ddc'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/validate.yml':
-        - 'iwamot/actions@bf746472fbbfd277778da3ee4efd38812efd7d60'
+        - 'iwamot/actions@5b26b6425022ae9b2383d641ea00474e3a235ddc'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
 dependencies:
     'actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6':
@@ -78,11 +78,6 @@ dependencies:
     'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e':
         ref: 'v3.5.0'
         commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
-        owner_id: 44036562
-        repo_id: 642580244
-    'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc':
-        ref: 'v3.4.0'
-        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
     'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec':
@@ -142,23 +137,23 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'iwamot/actions@bf746472fbbfd277778da3ee4efd38812efd7d60':
-        ref: 'v2.19.0'
-        commit: 'sha1-bf746472fbbfd277778da3ee4efd38812efd7d60'
+    'iwamot/actions@5b26b6425022ae9b2383d641ea00474e3a235ddc':
+        ref: 'v2.20.0'
+        commit: 'sha1-5b26b6425022ae9b2383d641ea00474e3a235ddc'
         owner_id: 16149
         repo_id: 1215968540
         uses:
             - 'actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6'
             - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
             - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-            - 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+            - 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e'
             - 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333'
             - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
             - 'anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56'
             - 'docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc'
             - 'docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302'
             - 'docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069'
-            - 'jdx/mise-action@3277a0f272901982804abc53abd93520db809be4'
+            - 'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01'
             - 'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab'
             - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
     'iwamot/oide@0d3fc655fd1196e025427c867a5fb4b5744b29c5':
@@ -166,11 +161,6 @@ dependencies:
         commit: 'sha1-0d3fc655fd1196e025427c867a5fb4b5744b29c5'
         owner_id: 16149
         repo_id: 1228488802
-    'jdx/mise-action@3277a0f272901982804abc53abd93520db809be4':
-        ref: 'v5.4.0'
-        commit: 'sha1-3277a0f272901982804abc53abd93520db809be4'
-        owner_id: 216188
-        repo_id: 738284564
     'jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01':
         ref: 'v5.6.2'
         commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
