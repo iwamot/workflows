@@ -39,7 +39,9 @@ jobs:
     name: pull
     runs-on: ubuntu-26.04
     timeout-minutes: 5
-    environment: production  # so env-scoped OIDE_APP_* secrets are accessible on self-run
+    environment:
+      name: production  # so env-scoped OIDE_APP_* secrets are accessible on self-run
+      deployment: false  # it only gives access to the secrets
     permissions:
       contents: read  # write operations go through the App token
     steps:
