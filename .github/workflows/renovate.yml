@@ -51,7 +51,9 @@ jobs:
     name: renovate
     runs-on: ubuntu-26.04
     timeout-minutes: 30
-    environment: ${{ inputs.environment || 'production' }}
+    environment:
+      name: ${{ inputs.environment || 'production' }}
+      deployment: false  # it only gives access to the secrets
     env:
       RENOVATE_CONTAINERBASE_DIR: /tmp/renovate/cache/containerbase
     permissions:
