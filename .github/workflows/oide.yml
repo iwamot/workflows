@@ -92,7 +92,7 @@ jobs:
           permission-pull-requests: write  # to open the PR
           permission-issues: write         # to create the maintenance label
 
-      - uses: iwamot/oide@e350f80a710ba54365849e247a2bcfeb9e982473 # v2.1.4
+      - uses: iwamot/oide@b7d2a15ea435f26bab9fb3f52916926a461fd621 # v2.1.6
         with:
           sources: ${{ env.SOURCES }}
           token: ${{ github.token }}

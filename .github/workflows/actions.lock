@@ -34,7 +34,7 @@ workflows:
     '.github/workflows/oide.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e'
-        - 'iwamot/oide@e350f80a710ba54365849e247a2bcfeb9e982473'
+        - 'iwamot/oide@b7d2a15ea435f26bab9fb3f52916926a461fd621'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-ghcr.yml':
         - 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550'
@@ -156,9 +156,9 @@ dependencies:
             - 'jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
             - 'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab'
             - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
-    'iwamot/oide@e350f80a710ba54365849e247a2bcfeb9e982473':
-        ref: 'v2.1.4'
-        commit: 'sha1-e350f80a710ba54365849e247a2bcfeb9e982473'
+    'iwamot/oide@b7d2a15ea435f26bab9fb3f52916926a461fd621':
+        ref: 'v2.1.6'
+        commit: 'sha1-b7d2a15ea435f26bab9fb3f52916926a461fd621'
         owner_id: 16149
         repo_id: 1228488802
     'jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d':
