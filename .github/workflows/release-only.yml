@@ -46,7 +46,7 @@ jobs:
             github.com:443
             ${{ inputs.allowed_endpoints }}
 
-      - uses: iwamot/actions/release-tag@a593f5b32e3f5c27a0f9f8971b32e82439a5bef9 # v2.21.1
+      - uses: iwamot/actions/release-tag@75ce6095856a3db0068d78e93a745bff6a32d6dc # v2.21.2
         id: release-tag
         with:
           tag: ${{ inputs.tag || '' }}
