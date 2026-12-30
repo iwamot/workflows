@@ -69,7 +69,8 @@ jobs:
             exit 1
           fi
 
-          pin=$(python3 -c "import re, tomllib; m = re.match(r'3\.[0-9]+', str(tomllib.load(open('mise.toml', 'rb')).get('tools', {}).get('python', ''))); print(m.group(0) if m else '')")
+          # The pin is either a version string or a table with a version key.
+          pin=$(python3 -c "import re, tomllib; t = tomllib.load(open('mise.toml', 'rb')).get('tools', {}).get('python', ''); m = re.match(r'3\.[0-9]+', str(t.get('version', '') if isinstance(t, dict) else t)); print(m.group(0) if m else '')")
           if [ -z "$pin" ]; then
             echo "mise.toml must pin python under [tools]."
             exit 1
