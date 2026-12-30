@@ -92,17 +92,16 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f mise.toml ]; then
-            # Run Renovate's tools at the versions CI installs from mise.toml, so
-            # the lockfiles it writes resolve the way CI does. Without a
-            # constraint Renovate picks its own: a newer mise skips git:: task
-            # includes, and requires-python alone can land on a Python that the
-            # locked dependencies do not build for.
+            # Renovate reads the tool versions in mise.toml when it updates
+            # lockfiles, but not min_version, and a newer mise skips git:: task
+            # includes. Post-upgrade tasks get only the versions passed here, so
+            # pass the uv and Python that they install as well.
             constraints=$(python3 - <<'PY'
           import json, tomllib
           d = tomllib.load(open("mise.toml", "rb"))
           tools = d.get("tools", {})
           c = {}
-          for name, key in (("uv", "aqua:astral-sh/uv"), ("python", "python"), ("node", "node")):
+          for name, key in (("uv", "aqua:astral-sh/uv"), ("python", "python")):
               t = tools.get(key, "")
               v = t.get("version", "") if isinstance(t, dict) else t
               if v:
