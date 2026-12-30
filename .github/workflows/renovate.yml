@@ -143,7 +143,9 @@ jobs:
           LOG_LEVEL: ${{ inputs.log-level || 'info' }}
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           # The shared preset refreshes task tool locks after git:: ref updates.
-          RENOVATE_ALLOWED_COMMANDS: '["^mise trust mise\\.toml$", "^mise lock$"]'
+          # Go code does not import the Hextra theme, so Renovate's own go get
+          # leaves its checksum out of go.sum; go mod download adds it.
+          RENOVATE_ALLOWED_COMMANDS: '["^mise trust mise\\.toml$", "^mise lock$", "^go mod download github\\.com/imfing/hextra$"]'
           # Lock provenance lookups need authenticated access, not the App write token.
           RENOVATE_CUSTOM_ENV_VARIABLES: '{"GITHUB_TOKEN":"${{ github.token }}"}'
 
