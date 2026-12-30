@@ -7,19 +7,19 @@ workflows:
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/compatibility-go.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
+        - 'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/compatibility-node.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
+        - 'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/compatibility-python.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
+        - 'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/compatibility-rust.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
+        - 'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/dco.yml':
         - 'kineticcafe/actions-dco@e4595310c8e9871bea33cdf1c9ef9b2cdb9cb3d6'
@@ -161,6 +161,11 @@ dependencies:
         commit: 'sha1-2df9172bd7903f3527a32eda20985521b53d746f'
         owner_id: 16149
         repo_id: 1228488802
+    'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7':
+        ref: 'v5.8.0'
+        commit: 'sha1-52c224d3fd1306f28093070a2459b5ad26d3fcf7'
+        owner_id: 216188
+        repo_id: 738284564
     'jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d':
         ref: 'v5.7.1'
         commit: 'sha1-a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
