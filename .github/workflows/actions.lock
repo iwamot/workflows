@@ -38,13 +38,13 @@ workflows:
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-ghcr.yml':
         - 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550'
-        - 'iwamot/actions@2bd381a7d96c09c8fc514a44461fb93ea736811d'
+        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-homebrew-tap.yml':
-        - 'iwamot/actions@2bd381a7d96c09c8fc514a44461fb93ea736811d'
+        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-only.yml':
-        - 'iwamot/actions@2bd381a7d96c09c8fc514a44461fb93ea736811d'
+        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/renovate.yml':
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
@@ -54,10 +54,10 @@ workflows:
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/validate-with-coverage.yml':
         - 'codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32'
-        - 'iwamot/actions@2bd381a7d96c09c8fc514a44461fb93ea736811d'
+        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/validate.yml':
-        - 'iwamot/actions@2bd381a7d96c09c8fc514a44461fb93ea736811d'
+        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
 dependencies:
     'actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6':
@@ -137,9 +137,9 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'iwamot/actions@2bd381a7d96c09c8fc514a44461fb93ea736811d':
-        ref: 'v2.21.3'
-        commit: 'sha1-2bd381a7d96c09c8fc514a44461fb93ea736811d'
+    'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec':
+        ref: 'v2.21.4'
+        commit: 'sha1-2e725fb00c43377ac20138d283ca34b63683afec'
         owner_id: 16149
         repo_id: 1215968540
         uses:
