@@ -57,13 +57,15 @@ jobs:
         run: |
           set -euo pipefail
 
-          floor=$(jq -r '.engines.node // ""' package.json | grep -oE '[0-9]+' | head -n1 || true)
+          # The lower bound may follow an upper one, as in "<27 >=22".
+          floor=$(jq -r '.engines.node // "" | (capture(">=\\s*v?(?<major>[0-9]+)") // capture("(?<major>[0-9]+)")).major' package.json || true)
           if [ -z "$floor" ]; then
             echo "package.json must declare engines.node."
             exit 1
           fi
 
-          pin=$(grep -m1 -oE '^node[[:space:]]*=[[:space:]]*"[0-9]+' mise.toml | grep -oE '[0-9]+$' || true)
+          # The pin is either a version string or a table with a version key.
+          pin=$(python3 -c "import re, tomllib; t = tomllib.load(open('mise.toml', 'rb')).get('tools', {}).get('node', ''); m = re.match(r'[0-9]+', str(t.get('version', '') if isinstance(t, dict) else t)); print(m.group(0) if m else '')")
           if [ -z "$pin" ]; then
             echo "mise.toml must pin node under [tools]."
             exit 1

@@ -231,6 +231,8 @@ permissions: {}
 
 jobs:
   dco:
+    permissions:
+      pull-requests: read
     uses: iwamot/workflows/.github/workflows/dco.yml@<sha> # vX.X.X
 ```
 
@@ -304,7 +306,7 @@ jobs:
 
 ### Manual releases with artifacts
 
-`release-ghcr.yml` and `release-homebrew-tap.yml` accept the same optional `tag` input as `release-only.yml`. Add the `workflow_dispatch` tag input to the existing caller and pass it through `with.tag`. Grant `checks: read` and `statuses: read` in addition to that channel's existing permissions. Keep the current release workflow filename and production environment for trusted-publishing and OIDC policies.
+`release-ghcr.yml` and `release-homebrew-tap.yml` accept the same optional `tag` input as `release-only.yml`, passed through `with.tag`. Keep the current release workflow filename and production environment for trusted-publishing and OIDC policies.
 
 The shared workflow resolves the tag and waits for the required CI before creating the draft. Every build, image version, cask update, and final release uses that tag. All assets are uploaded before the draft is published, preserving immutable releases.
 
@@ -322,14 +324,24 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.2.3)'
+        required: true
+        type: string
 
 permissions: {}
 
 jobs:
   release:
     uses: iwamot/workflows/.github/workflows/release-ghcr.yml@<sha> # vX.X.X
+    with:
+      tag: ${{ inputs.tag || '' }}
     permissions:
       contents: write
+      checks: read
+      statuses: read
       packages: write
       id-token: write
       attestations: write
@@ -341,9 +353,6 @@ jobs:
 ```
 
 ### `release-homebrew-tap.yml`
-
-For UI releases, add a `workflow_dispatch` tag input to the caller and forward it as `with.tag`, as in the `release-only.yml` example. Keep the production environment and existing permissions, adding `checks: read` and `statuses: read` for shared CI preflight support. Tag pushes remain supported. The resolved tag selects the source checkout, GoReleaser version, cask update, and final Release.
-
 
 End-to-end release pipeline for Go CLIs distributed via the `iwamot/homebrew-tap` cask tap: drafts a GitHub Release, runs `goreleaser` (binaries + cask file under `dist/`), attests SLSA build provenance for the released binaries, opens a cask-update PR against `iwamot/homebrew-tap` with auto-merge enabled, and publishes the Release. Runs in the `production` environment by default (override via the `environment` input).
 
@@ -359,14 +368,24 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.2.3)'
+        required: true
+        type: string
 
 permissions: {}
 
 jobs:
   release:
     uses: iwamot/workflows/.github/workflows/release-homebrew-tap.yml@<sha> # vX.X.X
+    with:
+      tag: ${{ inputs.tag || '' }}
     permissions:
       contents: write
+      checks: read
+      statuses: read
       id-token: write
       attestations: write
       artifact-metadata: write
@@ -421,7 +440,7 @@ Downloaded tools are cached between runs with GitHub Actions Cache. Each run res
 
 Optional auto-detection:
 
-- If the caller's `mise.toml` has `aqua:astral-sh/uv` under `[tools]`, its version is applied as `RENOVATE_CONSTRAINTS={"uv":"..."}`.
+- The versions of `aqua:astral-sh/uv` and `python` under `[tools]` in the caller's `mise.toml`, and its `min_version`, are applied as `RENOVATE_CONSTRAINTS={"uv":"...","python":"...","mise":"..."}`.
 - If `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` are passed, `dhi.io` is configured via `RENOVATE_HOST_RULES`.
 
 If the caller commits a `mise.lock`, Renovate keeps it in sync (`mise lock`) when updating tools in `mise.toml`. It runs mise in safe mode (`MISE_SAFE=1`), so the project's mise config cannot execute code while Renovate holds a write token.

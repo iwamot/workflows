@@ -43,7 +43,7 @@ jobs:
       name: production  # so env-scoped OIDE_APP_* secrets are accessible on self-run
       deployment: false  # it only gives access to the secrets
     permissions:
-      contents: read  # write operations go through the App token
+      contents: read
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -134,7 +134,8 @@ jobs:
           auth=$(printf '%s' "x-access-token:${GH_TOKEN}" | base64 -w0)
           git -c "http.extraheader=Authorization: Basic ${auth}" push -f origin "$BRANCH"
 
-          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')" ]; then
+          # A fork may have a branch of the same name, whose PR is another one.
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not))[0].number // empty')" ]; then
             gh pr create --head "$BRANCH" --title "$TITLE" --body "$BODY" --label "$LABEL"
           else
             echo "PR already open for $BRANCH; updated by force-push"

@@ -116,7 +116,8 @@ jobs:
             fi
           fi
           if [ -n "$DOCKERHUB_USERNAME" ] && [ -n "$DOCKERHUB_TOKEN" ]; then
-            printf 'RENOVATE_HOST_RULES=[{"matchHost":"dhi.io","hostType":"docker","username":"%s","password":"%s"}]\n' "$DOCKERHUB_USERNAME" "$DOCKERHUB_TOKEN" >> "$GITHUB_ENV"
+            rules=$(jq -cn '[{matchHost: "dhi.io", hostType: "docker", username: env.DOCKERHUB_USERNAME, password: env.DOCKERHUB_TOKEN}]')
+            printf 'RENOVATE_HOST_RULES=%s\n' "$rules" >> "$GITHUB_ENV"
           fi
 
       - name: Generate GitHub App token
