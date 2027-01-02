@@ -66,26 +66,26 @@ jobs:
             uploads.github.com:443
             ${{ inputs.allowed_endpoints }}
 
-      - uses: iwamot/actions/release-tag@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/release-tag@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         id: release-tag
         with:
           tag: ${{ inputs.tag || '' }}
 
-      - uses: iwamot/actions/release-draft@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/release-draft@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ steps.release-tag.outputs.tag }}
 
-      - uses: iwamot/actions/go-publish@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/go-publish@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ steps.release-tag.outputs.tag }}
 
-      - uses: iwamot/actions/homebrew-tap-pr@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/homebrew-tap-pr@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ steps.release-tag.outputs.tag }}
           cask_name: ${{ inputs.cask_name }}
           app_client_id: ${{ secrets.homebrew_tap_app_client_id }}
           app_private_key: ${{ secrets.homebrew_tap_app_private_key }}
 
-      - uses: iwamot/actions/release-publish@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/release-publish@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ steps.release-tag.outputs.tag }}

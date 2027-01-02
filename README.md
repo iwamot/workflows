@@ -318,6 +318,8 @@ The caller must provide a `Dockerfile` at its repo root. Optionally, register `D
 
 Egress is blocked: `harden-runner` allows the endpoints this pipeline reaches and nothing else. A caller whose release reaches another endpoint adds it with the `allowed_endpoints` input (whitespace separated `domain:port`), which takes effect on the next run instead of waiting for a release here.
 
+To have a Python image tried before it is released, name a module, such as `main`, with the `python_import` input. Each platform's image has to import it from its working directory, with no network and none of the app's settings, or the release stops before the image gets a tag.
+
 ```yaml
 name: Release
 
