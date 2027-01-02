@@ -24,7 +24,7 @@ jobs:
         with:
           egress-policy: audit
 
-      - uses: iwamot/actions/mise-validate@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/mise-validate@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0

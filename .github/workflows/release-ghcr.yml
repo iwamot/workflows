@@ -15,6 +15,10 @@ on:
         description: 'GitHub Actions environment to run in'
         type: string
         default: production
+      python_import:
+        description: 'Python module the built image has to import before the release goes on; empty skips the check'
+        type: string
+        default: ''
     secrets:
       dockerhub_username:
         description: 'Docker Hub username for dhi.io login (optional)'
@@ -67,12 +71,12 @@ jobs:
             tuf-repo-cdn.sigstore.dev:443
             ${{ inputs.allowed_endpoints }}
 
-      - uses: iwamot/actions/release-tag@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/release-tag@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         id: release-tag
         with:
           tag: ${{ inputs.tag || '' }}
 
-      - uses: iwamot/actions/release-draft@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/release-draft@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ steps.release-tag.outputs.tag }}
 
@@ -138,11 +142,12 @@ jobs:
           username: ${{ secrets.dockerhub_username }}
           password: ${{ secrets.dockerhub_token }}
 
-      - uses: iwamot/actions/docker-build-digest@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/docker-build-digest@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ needs.release-draft.outputs.tag }}
           registry_image: ${{ env.REGISTRY_IMAGE }}
           platform: ${{ matrix.platform }}
+          python_import: ${{ inputs.python_import }}
 
   merge-and-sign:
     needs: [release-draft, publish-ghcr]
@@ -186,7 +191,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: iwamot/actions/docker-merge-and-sign@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/docker-merge-and-sign@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ needs.release-draft.outputs.tag }}
           registry_image: ${{ env.REGISTRY_IMAGE }}
@@ -222,6 +227,6 @@ jobs:
             tuf-repo-cdn.sigstore.dev:443
             ${{ inputs.allowed_endpoints }}
 
-      - uses: iwamot/actions/release-publish@2e725fb00c43377ac20138d283ca34b63683afec # v2.21.4
+      - uses: iwamot/actions/release-publish@12b65a52aee1ca008e4bc221422acc940e77e2ab # v2.22.0
         with:
           tag: ${{ needs.release-draft.outputs.tag }}

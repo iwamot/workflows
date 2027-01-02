@@ -38,13 +38,13 @@ workflows:
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-ghcr.yml':
         - 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550'
-        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
+        - 'iwamot/actions@12b65a52aee1ca008e4bc221422acc940e77e2ab'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-homebrew-tap.yml':
-        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
+        - 'iwamot/actions@12b65a52aee1ca008e4bc221422acc940e77e2ab'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/release-only.yml':
-        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
+        - 'iwamot/actions@12b65a52aee1ca008e4bc221422acc940e77e2ab'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/renovate.yml':
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
@@ -54,10 +54,10 @@ workflows:
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/validate-with-coverage.yml':
         - 'codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32'
-        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
+        - 'iwamot/actions@12b65a52aee1ca008e4bc221422acc940e77e2ab'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
     '.github/workflows/validate.yml':
-        - 'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec'
+        - 'iwamot/actions@12b65a52aee1ca008e4bc221422acc940e77e2ab'
         - 'step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c'
 dependencies:
     'actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6':
@@ -137,9 +137,9 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'iwamot/actions@2e725fb00c43377ac20138d283ca34b63683afec':
-        ref: 'v2.21.4'
-        commit: 'sha1-2e725fb00c43377ac20138d283ca34b63683afec'
+    'iwamot/actions@12b65a52aee1ca008e4bc221422acc940e77e2ab':
+        ref: 'v2.22.0'
+        commit: 'sha1-12b65a52aee1ca008e4bc221422acc940e77e2ab'
         owner_id: 16149
         repo_id: 1215968540
         uses:
@@ -153,7 +153,7 @@ dependencies:
             - 'docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc'
             - 'docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302'
             - 'docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069'
-            - 'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7'
+            - 'jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59'
             - 'sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab'
             - 'swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0'
     'iwamot/oide@c83c5cc652677f2872b01740c7aff9111397a088':
@@ -164,11 +164,6 @@ dependencies:
     'jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59':
         ref: 'v5.9.0'
         commit: 'sha1-186c1e6956aee58542de6e7351b962c1cfdb5f59'
-        owner_id: 216188
-        repo_id: 738284564
-    'jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7':
-        ref: 'v5.8.0'
-        commit: 'sha1-52c224d3fd1306f28093070a2459b5ad26d3fcf7'
         owner_id: 216188
         repo_id: 738284564
     'kineticcafe/actions-dco@e4595310c8e9871bea33cdf1c9ef9b2cdb9cb3d6':
